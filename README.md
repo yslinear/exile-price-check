@@ -9,7 +9,17 @@
 
 ## 安裝
 
-macOS、Linux、Windows（Git Bash）：
+以下方法選一種就好。
+
+**外掛市集**：在 Claude Code 輸入（需 2.1.275 以上）：
+
+```
+/plugin install exile-price-check --marketplace yslinear/exile-price-check
+```
+
+在有「新增市集」的介面，網址填 `yslinear/exile-price-check`，同步後再安裝外掛。
+
+**直接下載**：macOS、Linux、Windows（Git Bash）：
 
 ```sh
 git clone https://github.com/yslinear/exile-price-check.git ~/.claude/skills/exile-price-check
@@ -85,6 +95,7 @@ git clone https://github.com/yslinear/exile-price-check.git "$HOME\.claude\skill
 | `references/` | 聯盟、查詢條件、匯率、PowerShell 寫法 |
 | `assets/curl.conf` | `curl` 共用設定 |
 | `evals/` | 測試案例，查價時不會用到 |
+| `.claude-plugin/` | 外掛與市集的設定，讓 Claude 能從這個 repo 安裝 |
 
 專案沒有內附遊戲檔案、圖片或第三方程式碼。`references/query.md` 列出少量常用詞綴 ID，取自官方交易網站；`references/currency.md` 列出 11 種常用通貨的代碼，整理自官方交易網站和通貨交易所的資料。
 

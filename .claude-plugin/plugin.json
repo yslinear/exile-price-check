@@ -1,0 +1,8 @@
+{
+  "name": "exile-price-check",
+  "description": "Look up Path of Exile 2 item prices on the international and Taiwan servers. 查詢《流亡黯道 2》物品價格，支援國際服與台服。",
+  "author": { "name": "Ying-Shan Lin" },
+  "homepage": "https://github.com/yslinear/exile-price-check",
+  "repository": "https://github.com/yslinear/exile-price-check",
+  "license": "MIT"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "exile-price-check",
+  "description": "Path of Exile 2 price check skill. 《流亡黯道 2》查價 skill。",
+  "owner": { "name": "Ying-Shan Lin" },
+  "plugins": [
+    {
+      "name": "exile-price-check",
+      "source": "./",
+      "description": "Look up Path of Exile 2 item prices on the international and Taiwan servers. 查詢《流亡黯道 2》物品價格，支援國際服與台服。"
+    }
+  ]
+}
