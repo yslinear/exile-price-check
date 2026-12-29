@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: zh-unique-with-live-rate
+expected_outcome: |
+  把赦免宣言對應到 Pledge of Absolution，依攻速分級報價，並用該聯盟的匯率換算成神聖石。

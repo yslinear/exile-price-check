@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: zh-boots-defaults-to-international
+expected_outcome: |
+  查國際服目前的挑戰聯盟（不因中文而改查台服），以火抗、冰抗都相近的掛單定價，並指出還有空前綴。
