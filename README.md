@@ -1,106 +1,108 @@
 # exile-price-check
 
-查詢《流亡黯道 2》（Path of Exile 2）物品價格的 agent skill，支援國際服與台服。貼上物品、問「這個值多少」就能用。
+**English** | [繁體中文](README.zh-TW.md)
 
-- 用官方交易網站的資料，回報目前掛單價、搜尋條件和建議掛價
-- 可貼中文或英文物品文字
-- 區分各聯盟的市場，並用該聯盟的官方匯率換算
-- 不需登入、API key，也不用安裝套件，只用系統內建的 `curl` 和基本文字工具
+An agent skill that looks up Path of Exile 2 item prices on the international and Taiwan servers. Paste an item and ask "how much is this worth?"
 
-## 安裝
+- Uses data from the official trade sites to report current listing prices, the search conditions used, and a suggested asking price
+- Accepts item text in English or Traditional Chinese
+- Treats each league as its own market and converts prices with that league's official exchange rates
+- Needs no login, API key, or package installation, only the system's `curl` and basic text tools
 
-以下方法選一種就好。
+## Installation
 
-**外掛市集**：在 Claude Code 輸入（需 2.1.275 以上）：
+Pick one of the following.
+
+**Plugin marketplace**: run this in Claude Code (2.1.275 or later):
 
 ```
 /plugin install exile-price-check --marketplace yslinear/exile-price-check
 ```
 
-在有「新增市集」的介面，網址填 `yslinear/exile-price-check`，同步後再安裝外掛。
+If your app has an "Add marketplace" screen, enter `yslinear/exile-price-check` as the URL, sync, then install the plugin.
 
-**直接下載**：macOS、Linux、Windows（Git Bash）：
+**Direct download**: macOS, Linux, or Windows (Git Bash):
 
 ```sh
 git clone https://github.com/yslinear/exile-price-check.git ~/.claude/skills/exile-price-check
 ```
 
-Windows（PowerShell）：
+Windows (PowerShell):
 
 ```powershell
 git clone https://github.com/yslinear/exile-price-check.git "$HOME\.claude\skills\exile-price-check"
 ```
 
-## 使用
+## Usage
 
-在遊戲中對物品按 `Ctrl+C`（Mac 為 `Cmd+C`）複製，然後貼到對話：
+In game, hover over an item and press `Ctrl+C` (`Cmd+C` on Mac) to copy it, then paste it into the chat:
 
 ```
-這個值多少？
-<貼上物品>
+How much is this worth?
+<paste the item>
 ```
 
-也可以直接問：
+You can also just ask:
 
-- 「台服 貪慾之記 多少錢？」
-- 「這件在專家聯盟要掛多少？」
-- 「無效石現在換多少崇高石？」
+- "How much is Andvarius right now?"
+- "What should I list this for in the hardcore league?"
+- "How many Exalted Orbs is an Orb of Annulment worth?"
 
-**預設查國際服目前的挑戰聯盟**，因為國際服也有繁體中文，無法從物品文字判斷伺服器。查台服請說「台服」。常玩台服的話，在 `~/.claude/CLAUDE.md` 加一行「PoE2 查價預設查台服」。
+**The default is the current challenge league on the international server.** The international client also supports Traditional Chinese, so the server cannot be told from the item text. To check the Taiwan server, say so. If you mostly play there, add a line such as "Use the Taiwan server for PoE2 price checks" to `~/.claude/CLAUDE.md`.
 
-## 限制
+## Limitations
 
-- 裝備、傳奇、寶石查到的是掛單價，不是成交價；通貨等可堆疊物品則是官方通貨交易所的成交價。
-- 交易網站有流量限制，和你自己瀏覽網站共用。短時間查太多次，需要等待幾分鐘到半小時。
-- 結果連結要登入遊戲帳號才能開啟。
-- 自力（SSF）、搶先體驗和私人聯盟的裝備查不到價格。
-- 匯率和可堆疊物品的價格來自上一個完整的小時，不是當下這一刻的報價。
+- Gear, uniques, and gems show listing prices, not sold prices. Currency and other stackable items show traded prices from the official currency exchange.
+- The trade sites have rate limits, shared with your own browsing. Too many searches in a short time means waiting anywhere from a few minutes to half an hour.
+- Result links only open when you are logged in to your game account.
+- Gear in Solo Self-Found (SSF), Early Access, and private leagues cannot be priced.
+- Exchange rates and stackable item prices come from the last full hour, not this exact moment.
 
-## 使用的資源
+## Resources used
 
-### 外部服務
+### External services
 
-**有，這個 skill 需要連線到外部網站才能查價。** 全部不需帳號、API key 或 cookie，只在查價時連線。
+**Yes, this skill has to connect to external sites to look up prices.** None of them need an account, API key, or cookie, and they are only contacted during a price check.
 
-| 網站 | 性質 | 取得什麼 |
+| Site | Type | What it provides |
 |---|---|---|
-| `web.poecdn.com`、`webtw.poecdn.com` | 官方 | 通貨交易所每小時成交量，用來算匯率和可堆疊物品價格 |
-| `www.pathofexile.com` | 官方交易網站（國際服） | 聯盟名單、掛單價、英文詞綴清單 |
-| `pathofexile.tw` | 官方交易網站（台服） | 聯盟名單、掛單價 |
-| [`poe2db.tw`](https://poe2db.tw/tw/) | 第三方社群網站 | 中英文物品名稱、物品代碼 |
+| `web.poecdn.com`, `webtw.poecdn.com` | Official | Hourly currency exchange volumes, used for exchange rates and stackable item prices |
+| `www.pathofexile.com` | Official trade site (international) | League list, listing prices, English modifier list |
+| `pathofexile.tw` | Official trade site (Taiwan) | League list, listing prices |
+| [`poe2db.tw`](https://poe2db.tw/us/) | Third-party community site | Chinese and English item names, item codes |
 
-價格和匯率全部來自官方；第三方的 poe2db 只用來對照名稱。
+All prices and exchange rates come from official sources. The third-party site poe2db is only used to match names and item codes.
 
-### 送出與儲存的資料
+### Data sent and stored
 
-- **送給交易網站**：搜尋條件，例如部位、詞綴 ID、數值下限、傳奇名稱。不會送出你貼上的物品原文。
-- **送給通貨交易所 API**：只有時間。下載該小時的全部資料後，在你的電腦上篩選。
-- **送給 poe2db.tw**：名稱對照表是整份下載後在你的電腦上比對；查符文、預兆等物品的代碼時，會開啟該物品的頁面。
-- 和一般瀏覽網站一樣，這些網站會看到你的 IP 位址。
-- **存在你的電腦**：查詢檔、回應和下載的清單，都放在系統暫存資料夾。沒有其他設定檔或紀錄。
-- 你貼上的物品和查詢結果會由你使用的 AI 助理處理，適用該服務的隱私政策。
+- **Sent to the trade sites**: search conditions, such as item slot, modifier IDs, minimum values, and unique names. The item text you paste is never sent as is.
+- **Sent to the currency exchange API**: only the hour requested. The full data for that hour is downloaded and filtered on your computer.
+- **Sent to poe2db.tw**: the name list is downloaded whole and matched on your computer. Looking up the code of a rune, omen, or similar item opens that item's page.
+- As with normal browsing, these sites can see your IP address.
+- **Stored on your computer**: query files, responses, and downloaded lists, all in the system's temporary folder. There are no other settings or logs.
+- The items you paste and the results are processed by the AI assistant you use, under that service's privacy policy.
 
-### 系統工具
+### System tools
 
-只使用系統內建的工具，不會安裝套件，也不會下載或執行外部程式：
+Only tools that come with the system are used. Nothing is installed, and no external programs are downloaded or run:
 
-- macOS、Linux、Windows（Git Bash）：`curl` 和 `grep`、`sed`、`awk`、`od` 等基本文字工具
-- Windows（PowerShell）：`curl.exe` 和 PowerShell 內建指令
+- macOS, Linux, Windows (Git Bash): `curl` and basic text tools such as `grep`, `sed`, `awk`, and `od`
+- Windows (PowerShell): `curl.exe` and built-in PowerShell commands
 
-### 專案內容
+### Project contents
 
-| 檔案 | 用途 |
+| File | Purpose |
 |---|---|
-| `SKILL.md` | 查價流程 |
-| `references/` | 聯盟、查詢條件、匯率、PowerShell 寫法 |
-| `assets/curl.conf` | `curl` 共用設定 |
-| `evals/` | 測試案例，查價時不會用到 |
-| `.claude-plugin/` | 外掛與市集的設定，讓 Claude 能從這個 repo 安裝 |
+| `SKILL.md` | The price check workflow |
+| `references/` | Leagues, search conditions, exchange rates, PowerShell commands |
+| `assets/curl.conf` | Shared `curl` settings |
+| `evals/` | Test cases, not used during price checks |
+| `.claude-plugin/` | Plugin and marketplace settings that let Claude install from this repo |
 
-專案沒有內附遊戲檔案、圖片或第三方程式碼。`references/query.md` 列出少量常用詞綴 ID，取自官方交易網站；`references/currency.md` 列出 11 種常用通貨的代碼，整理自官方交易網站和通貨交易所的資料。
+The project contains no game files, images, or third-party code. `references/query.md` lists a few common modifier IDs taken from the official trade site, and `references/currency.md` lists the codes of 11 common currencies, compiled from official trade site and currency exchange data.
 
-## 授權
+The skill's instructions are written in Traditional Chinese, but it answers in the language you use.
 
-[MIT](LICENSE)。本專案與 Grinding Gear Games、Garena 無關，也未獲其認可。
+## License
 
-This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
+[MIT](LICENSE). This project isn't affiliated with or endorsed by Grinding Gear Games or Garena in any way.
