@@ -1,0 +1,2 @@
+# curl.conf 換成 CRLF 後，有些 curl 會讀不懂
+* text=auto eol=lf
